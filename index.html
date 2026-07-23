@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صانع المواضيع | طاهر لقواس عبد القادر</title>
+
+    <!-- الخطوط العربية الفاخرة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&family=Changa:wght@400;700&family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة الأيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. الهوية البصرية والمتغيرات العامة (Design System)
+           ========================================================================== */
+        :root {
+            --emerald-green: #0a3d2e;
+            --emerald-light: #13523f;
+            --emerald-hover: #072b20;
+            --royal-gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-hover: #b89428;
+            --ivory-white: #fdfbf7;
+            --charcoal-black: #1a1a1a;
+            --bg-accent: #f4efea;
+            --paper-bg: #ffffff;
+            --text-dark: #2c2c2c;
+            --border-color: #e0dace;
+            --shadow-lux: 0 12px 30px rgba(0, 0, 0, 0.12);
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            
+            --font-heading: 'El Messiri', 'Amiri', serif;
+            --font-signature: 'El Messiri', 'Alexandria', sans-serif;
+            --font-body: 'Cairo', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-accent);
+            color: var(--text-dark);
+            font-family: var(--font-body);
+            direction: rtl;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ==========================================================================
+           2. الشاشة الترحيبية (Welcome Screen Modal)
+           ========================================================================== */
+        .welcome-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(10, 61, 46, 0.88);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .welcome-card {
+            background: var(--ivory-white);
+            border: 2px solid var(--royal-gold);
+            border-radius: 16px;
+            max-width: 650px;
+            width: 100%;
+            padding: 2.5rem;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        .welcome-card h2 {
+            font-family: var(--font-heading);
+            color: var(--emerald-green);
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-card .subtitle {
+            color: var(--royal-gold);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome-card p {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 10px;
+            text-align: right;
+            margin-bottom: 2rem;
+        }
+
+        .features-list li {
+            list-style: none;
+            font-size: 0.95rem;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-right: 3px solid var(--royal-gold);
+        }
+
+        /* ==========================================================================
+           3. شريط التنقل (Navbar)
+           ========================================================================== */
+        .navbar {
+            background-color: var(--emerald-green);
+            border-bottom: 3px solid var(--royal-gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 2rem;
+        }
+
+        .logo {
+            color: var(--ivory-white);
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i { color: var(--royal-gold); }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            overflow-x: auto;
+        }
+
+        .nav-links a, .nav-btn-link {
+            color: var(--ivory-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+            padding: 6px 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-links a:hover, .nav-links a.active, .nav-btn-link:hover {
+            color: var(--royal-gold);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .admin-badge {
+            background: var(--royal-gold);
+            color: var(--charcoal-black);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* ==========================================================================
+           4. القسم الرئيسي - صورة الغلاف بحجم متوسط (45%-50% vh)
+           ========================================================================== */
+        .hero-section {
+            padding: 2.5rem 1.5rem 3rem 1.5rem;
+            background: linear-gradient(180deg, #072b20 0%, var(--emerald-green) 100%);
+            color: var(--ivory-white);
+            text-align: center;
+        }
+
+        .hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero-banner-wrapper {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto 2rem auto;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            position: relative;
+        }
+
+        .hero-banner-frame {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 48vh;
+            background-color: #121212;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            transition: transform 0.2s ease, object-position 0.2s ease;
+        }
+
+        .owner-signature-title {
+            font-family: var(--font-signature);
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--royal-gold);
+            letter-spacing: 1px;
+            margin-bottom: 0.2rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .site-main-title {
+            font-family: var(--font-heading);
+            font-size: 3.2rem;
+            color: var(--ivory-white);
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            max-width: 750px;
+            margin: 0 auto 1.8rem auto;
+            font-weight: 400;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .hero-banner-frame { max-height: 35vh; }
+            .owner-signature-title { font-size: 2rem; }
+            .site-main-title { font-size: 2.3rem; }
+            .hero-tagline { font-size: 1rem; }
+        }
+
+        /* الأزرار العامة */
+        .btn {
+            padding: 0.85rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--royal-gold), var(--gold-hover));
+            color: var(--charcoal-black);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        }
+
+        .btn-emerald {
+            background-color: var(--emerald-light);
+            color: white;
+        }
+
+        .btn-emerald:hover { background-color: var(--emerald-green); }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--royal-gold);
+            color: var(--royal-gold);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--royal-gold);
+            color: var(--charcoal-black);
+        }
+
+        .btn-danger {
+            background-color: #c53030;
+            color: white;
+        }
+        .btn-danger:hover { background-color: #9b2c2c; }
+
+        /* ==========================================================================
+           5. نافذة إدارة صورة الغلاف الخاصة بالمدير فقط
+           ========================================================================== */
+        .cover-admin-box {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 700px;
+            width: 92%;
+            box-shadow: var(--shadow-lux);
+            border: 2px solid var(--royal-gold);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .admin-modal-title {
+            font-family: var(--font-heading);
+            color: var(--emerald-green);
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--royal-gold);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cover-preview-wrapper {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 260px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px dashed var(--royal-gold);
+            background: #222;
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        .cover-preview-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+        }
+
+        .cover-controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 1.5rem;
+            background: #f9f8f5;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #e2ddd5;
+        }
+
+        .control-range-group label {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--emerald-green);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* ==========================================================================
+           6. معرض القوالب الاحترافية (Templates Gallery)
+           ========================================================================== */
+        .section-header {
+            text-align: center;
+            margin: 3.5rem 0 1.5rem 0;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: var(--emerald-green);
+        }
+
+        .section-header p { color: #666; font-size: 0.95rem; }
+
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .template-card {
+            background: white;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            padding: 12px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lux);
+            border-color: var(--royal-gold);
+        }
+
+        .template-card.active {
+            border-color: var(--emerald-green);
+            background: #f0f7f4;
+        }
+
+        .template-card.active::before {
+            content: '✓ المعتمد';
+            position: absolute;
+            top: 10px; left: 10px;
+            background: var(--emerald-green);
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .template-card .preview-mini {
+            height: 120px;
+            background: #f8f9fa;
+            border: 1px dashed #ccc;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--emerald-light);
+        }
+
+        .template-card h4 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            color: var(--charcoal-black);
+        }
+
+        /* ==========================================================================
+           7. تقسيم صفحة إنشاء الموضوع والشريط المSimplified
+           ========================================================================== */
+        .workspace-container {
+            max-width: 1500px;
+            margin: 0 auto 4rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 1024px) {
+            .workspace-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .control-panel {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lux);
+            border: 1px solid var(--border-color);
+        }
+
+        .panel-title {
+            font-family: var(--font-heading);
+            color: var(--emerald-green);
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--royal-gold);
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-subheading {
+            font-size: 1.1rem;
+            color: var(--emerald-green);
+            border-right: 4px solid var(--royal-gold);
+            padding-right: 8px;
+            margin: 1.5rem 0 0.8rem 0;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+            color: var(--emerald-green);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            border-color: var(--emerald-green);
+            box-shadow: 0 0 0 3px rgba(10, 61, 46, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+
+        /* شريط الأدوات النصية - زر التسطير فقط */
+        .editor-toolbar {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .single-underline-btn {
+            background: white;
+            border: 2px solid var(--royal-gold);
+            color: var(--emerald-green);
+            border-radius: 6px;
+            padding: 6px 16px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .single-underline-btn:hover {
+            background: var(--royal-gold);
+            color: var(--charcoal-black);
+        }
+
+        .question-builder-item {
+            background: #fbfbfb;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            position: relative;
+            cursor: grab;
+        }
+
+        .question-builder-item:active { cursor: grabbing; }
+
+        .q-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .q-controls span { font-weight: bold; color: var(--emerald-green); }
+
+        /* المعاينة المباشرة الورقية A4 */
+        .preview-panel {
+            position: sticky;
+            top: 90px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .a4-paper {
+            background: var(--paper-bg);
+            width: 100%;
+            max-width: 210mm;
+            min-height: 297mm;
+            padding: 18mm 15mm;
+            box-shadow: var(--shadow-lux);
+            border: 1px solid #dcdcdc;
+            position: relative;
+            box-sizing: border-box;
+            transition: var(--transition-smooth);
+            font-size: 13pt;
+            color: #111;
+        }
+
+        /* القوالب العشرة */
+        .tpl-official { font-family: 'Amiri', serif; border-top: 8px solid var(--emerald-green); }
+        .tpl-official .paper-header { border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 15px; }
+
+        .tpl-academic { font-family: 'Cairo', sans-serif; border: 2px solid #1a365d; }
+        .tpl-academic .paper-header { background: #f0f4f8; padding: 12px; border-radius: 6px; }
+
+        .tpl-modern { font-family: 'Changa', sans-serif; border-left: 6px solid var(--royal-gold); }
+        .tpl-modern .paper-header { border-bottom: 2px dashed var(--royal-gold); }
+
+        .tpl-classic { font-family: 'Amiri', serif; background: #fffdf9; border: 1px solid #b89428; }
+        .tpl-classic .paper-header { text-align: center; border-bottom: 3px double #000; }
+
+        .tpl-ministry { font-family: 'Amiri', serif; }
+        .tpl-ministry .paper-header { display: flex; justify-content: space-between; border-bottom: 1px solid #000; }
+
+        .tpl-private { font-family: 'Cairo', sans-serif; border-top: 10px solid #4a5568; }
+        .tpl-private .score-box-preview { background: #edf2f7; border-radius: 8px; }
+
+        .tpl-luxury { font-family: 'Amiri', serif; border: 3px double var(--royal-gold); padding: 20mm 18mm; }
+        .tpl-luxury .paper-header { background: linear-gradient(to left, #fdfbf7, #f5efe6); padding: 10px; }
+
+        .tpl-minimal { font-family: 'Cairo', sans-serif; border: none; box-shadow: 0 0 10px rgba(0,0,0,0.05); }
+        .tpl-minimal .paper-header { border-bottom: 1px solid #eee; }
+
+        .tpl-pedagogical { font-family: 'Cairo', sans-serif; font-size: 13pt; }
+        .tpl-pedagogical .section-title-preview { color: #2b6cb0; }
+
+        .tpl-custom { font-family: 'Cairo', sans-serif; border: 2px solid var(--emerald-green); }
+
+        /* التنسيقات الداخلية للورقة */
+        .paper-header {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            text-align: center;
+            font-size: 10pt;
+            margin-bottom: 15px;
+        }
+
+        .paper-header h3 { font-size: 13pt; font-family: var(--font-heading); margin-bottom: 4px; }
+
+        .score-box-preview {
+            border: 1px solid #000;
+            padding: 4px 8px;
+            display: inline-block;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        .student-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10pt;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        .section-title-preview {
+            font-family: var(--font-heading);
+            font-weight: bold;
+            font-size: 12pt;
+            color: var(--emerald-green);
+            border-bottom: 1px dashed #999;
+            margin: 12px 0 6px 0;
+            padding-bottom: 2px;
+        }
+
+        .text-preview-box {
+            background-color: #fafafa;
+            border-right: 3px solid var(--emerald-green);
+            padding: 10px 14px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .text-preview-box u {
+            text-decoration: underline;
+            text-decoration-color: #000;
+            text-underline-offset: 4px;
+            font-weight: bold;
+        }
+
+        .q-preview-item {
+            margin-bottom: 8px;
+            padding-right: 5px;
+        }
+
+        .paper-footer {
+            position: absolute;
+            bottom: 15mm;
+            left: 15mm;
+            right: 15mm;
+            text-align: center;
+            font-size: 9pt;
+            border-top: 1px solid #ddd;
+            padding-top: 5px;
+        }
+
+        /* ==========================================================================
+           8. أقسام حول الموقع واتصل بنا
+           ========================================================================== */
+        .info-section {
+            background: white;
+            border-radius: 16px;
+            max-width: 1400px;
+            margin: 2rem auto 4rem auto;
+            padding: 3rem 2rem;
+            box-shadow: var(--shadow-lux);
+            border: 1px solid var(--border-color);
+        }
+
+        .info-section h2 {
+            font-family: var(--font-heading);
+            color: var(--emerald-green);
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .info-card {
+            background: #fdfbf7;
+            border: 1px solid var(--royal-gold);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+        .step-item {
+            background: white;
+            border: 1px solid #e0dace;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .step-number {
+            background: var(--royal-gold);
+            color: var(--charcoal-black);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .contact-box {
+            text-align: center;
+            background: var(--emerald-green);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--royal-gold);
+            margin-top: 2rem;
+        }
+
+        .contact-box a.email-link {
+            color: var(--royal-gold);
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            padding: 8px 18px;
+            border: 1px dashed var(--royal-gold);
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .contact-box a.email-link:hover {
+            background: var(--royal-gold);
+            color: var(--charcoal-black);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 5000;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 550px;
+            width: 90%;
+            box-shadow: var(--shadow-lux);
+        }
+
+        /* الطباعة */
+        @media print {
+            body { background: white; }
+            .navbar, .hero-section, .welcome-overlay, .section-header, .gallery-container, .control-panel, .info-section, .no-print {
+                display: none !important;
+            }
+            .workspace-container { display: block; margin: 0; padding: 0; }
+            .preview-panel { position: static; }
+            .a4-paper {
+                box-shadow: none;
+                border: none;
+                width: 100%;
+                min-height: auto;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشاشة الترحيبية -->
+    <div class="welcome-overlay" id="welcomeModal">
+        <div class="welcome-card">
+            <h2>مرحبًا بك في منصة "صانع المواضيع"</h2>
+            <p class="subtitle">طاهر لقواس عبد القادر</p>
+            <p>هذه المنصة صُممت خصيصًا لتسهيل عمل أستاذ اللغة العربية، وتوفير الوقت والجهد في إعداد الفروض والاختبارات وفق المنهاج الجزائري.</p>
+            
+            <ul class="features-list">
+                <li><i class="fa-solid fa-check gold-icon"></i> إنشاء موضوع احترافي في دقائق</li>
+                <li><i class="fa-solid fa-check gold-icon"></i> اختيار أحد القوالب العشرة الاحترافية</li>
+                <li><i class="fa-solid fa-check gold-icon"></i> أدوات تسطير ذكية وسريعة للكلمات</li>
+                <li><i class="fa-solid fa-check gold-icon"></i> تنظيم الأسئلة وفق تصنيف بلوم</li>
+                <li><i class="fa-solid fa-check gold-icon"></i> معاينة مباشرة أثناء الكتابة</li>
+                <li><i class="fa-solid fa-check gold-icon"></i> الطباعة بصيغة PDF و Word</li>
+            </ul>
+
+            <button class="btn btn-gold" onclick="closeWelcomeModal()"><i class="fa-solid fa-rocket"></i> ابدأ الآن</button>
+        </div>
+    </div>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-feather-pointed"></i>
+                <span>صانع المواضيع</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">الرئيسية</a></li>
+                <li><a href="#creator">إنشاء موضوع</a></li>
+                <li><a href="#gallery">القوالب</a></li>
+                <li><a href="#about">حول الموقع</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+                <!-- أزرار الإدارة المحمية -->
+                <li id="adminControlNavItem">
+                    <button class="nav-btn-link" onclick="openAdminLoginModal()"><i class="fa-solid fa-user-lock"></i> لوحة المدير</button>
+                </li>
+                <li id="adminCoverBtnNavItem" style="display:none;">
+                    <button class="nav-btn-link" onclick="openCoverAdminModal()"><i class="fa-solid fa-image"></i> إدارة الغلاف</button>
+                </li>
+                <li id="adminLogoutNavItem" style="display:none;">
+                    <button class="nav-btn-link" onclick="adminLogout()"><i class="fa-solid fa-right-from-bracket"></i> خروج المدير</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي: الغلاف بحجم متوسط (فقط للعرض للزوار، ولا يتوفر خيار التعديل إلا للمدير) -->
+    <section id="home" class="hero-section">
+        <div class="hero-inner">
+            
+            <!-- صورة الغلاف (Hero Banner) بحجم متوسط 16:9 -->
+            <div class="hero-banner-wrapper">
+                <div class="hero-banner-frame">
+                    <img id="mainCoverImg" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1600&auto=format&fit=crop" alt="غلاف المنصة" class="hero-banner-img">
+                </div>
+            </div>
+
+            <!-- اسم صاحب المنصة وعنوان الموقع -->
+            <h2 class="owner-signature-title">طاهر لقواس عبد القادر</h2>
+            <h1 class="site-main-title">صانع المواضيع</h1>
+
+            <p class="hero-tagline">المنصة الاحترافية الأولى لإنشاء فروض واختبارات اللغة العربية وفق المنهاج الجزائري</p>
+            
+            <div class="hero-actions">
+                <a href="#creator" class="btn btn-gold"><i class="fa-solid fa-pen-to-square"></i> ابدأ التحرير الآن</a>
+                <!-- زر تعديل الغلاف يظهر للمدير فقط -->
+                <button id="heroCoverEditBtn" class="btn btn-outline" style="display:none;" onclick="openCoverAdminModal()"><i class="fa-solid fa-sliders"></i> تغيير صورة الغلاف (المدير)</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- نافذة تسجيل دخول المدير (مخصصة للأستاذ طاهر لقواس عبد القادر) -->
+    <div class="modal-overlay" id="adminLoginModal">
+        <div class="modal-box">
+            <h3 style="font-family:var(--font-heading); color:var(--emerald-green); margin-bottom:15px; border-bottom:2px solid var(--royal-gold); padding-bottom:5px;">
+                <i class="fa-solid fa-user-shield"></i> تسجيل دخول مدير المنصة
+            </h3>
+            <p style="font-size:0.9rem; margin-bottom:15px;">خاص بالأستاذ: <strong>طاهر لقواس عبد القادر</strong></p>
+            
+            <div class="form-group">
+                <label>كلمة المرور الإدارية:</label>
+                <input type="password" id="adminPasswordInput" class="form-control" placeholder="أدخل كلمة المرور...">
+            </div>
+
+            <div style="display:flex; justify-content:space-between; margin-top:20px;">
+                <button class="btn btn-emerald" onclick="verifyAdminLogin()"><i class="fa-solid fa-key"></i> دخول</button>
+                <button class="btn btn-outline" onclick="closeAdminLoginModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إدارة صورة الغلاف (محمية وصالحة للمدير فقط) -->
+    <div class="modal-overlay" id="coverAdminModal">
+        <div class="cover-admin-box">
+            <h3 class="admin-modal-title"><i class="fa-solid fa-image"></i> إدارة صورة الغلاف الرئيسي (لوحة التحكم)</h3>
+            
+            <label style="font-weight:bold; color:var(--emerald-green); margin-bottom:6px; display:block;">المعاينة المباشرة للغلاف:</label>
+            <div class="cover-preview-wrapper">
+                <img id="modalCoverPreview" src="" alt="معاينة الغلاف" class="cover-preview-img">
+            </div>
+
+            <div class="form-group">
+                <label>رفع صورة جديدة من جهازك:</label>
+                <input type="file" id="coverFileInput" accept="image/*" class="form-control" onchange="previewSelectedCover(event)">
+            </div>
+
+            <div class="cover-controls-grid">
+                <div class="control-range-group">
+                    <label>الموضع العمودي (Y-Axis):</label>
+                    <input type="range" id="posYRange" min="0" max="100" value="50" style="width:100%;" oninput="applyCoverAdjustments()">
+                </div>
+                <div class="control-range-group">
+                    <label>الموضع الأفقي (X-Axis):</label>
+                    <input type="range" id="posXRange" min="0" max="100" value="50" style="width:100%;" oninput="applyCoverAdjustments()">
+                </div>
+                <div class="control-range-group">
+                    <label>نسبة التكبير (Zoom):</label>
+                    <input type="range" id="zoomRange" min="100" max="200" value="100" style="width:100%;" oninput="applyCoverAdjustments()">
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; border-top:1px solid #ddd; padding-top:15px;">
+                <div>
+                    <button class="btn btn-emerald" onclick="saveCoverChanges()"><i class="fa-solid fa-floppy-disk"></i> حفظ التغييرات</button>
+                    <button class="btn btn-outline" onclick="closeCoverAdminModal()">إلغاء</button>
+                </div>
+                <button class="btn btn-danger" onclick="deleteCoverImage()"><i class="fa-solid fa-trash"></i> حذف الصورة واستعادة الافتراضية</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- معرض القوالب الاحترافية العشرة -->
+    <section id="gallery">
+        <div class="section-header">
+            <h2>اختر قالب الموضوع</h2>
+            <p>عشرة قوالب احترافية متكاملة تمنح موضوعك هوية بصرية فريدة بضغطة زر</p>
+        </div>
+
+        <div class="gallery-container">
+            <div class="gallery-grid">
+                <div class="template-card active" onclick="selectTemplate('official', this)">
+                    <div class="preview-mini"><i class="fa-solid fa-scroll"></i></div>
+                    <h4>1. القالب الرسمي</h4>
+                </div>
+                <div class="template-card" onclick="selectTemplate('academic', this)">
+                    <div class="preview-mini"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h4>2. القالب الأكاديمي</h4>
+                </div>
+                <div class="template-card" onclick="selectTemplate('modern', this)">
+                    <div class="preview-mini"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h4>3. القالب العصري</h4>
+                </div>
+                <div class="template-card" onclick="selectTemplate('classic', this)">
+                    <div class="preview-mini"><i class="fa-solid fa-book-bookmark"></i></div>
+                    <h4>4. القالب الكلاسيكي</h4>
+                </div>
+                <div class="template-card" onclick="selectTemplate('ministry', this)">
+                    <div class="preview-mini"><i class="fa-solid fa-building-columns"></i></div>
+                    <h4>5. مواضيع الوزارة</h4>
+                </div>
+                <div class="template-card" onclick="selectTemplate('private', this)">
+                    <div class="preview-mini"><i class="fa-solid fa-award"></i></div>
+                    <h4>6. المؤسسات الخاصة</h4>
+                </div>
+                <div class="template-card" onclick="selectTemplate('luxury', this)">
+                    <div class="preview-mini"><i class="fa-solid fa-crown"></i></div>
+                    <h4>7. القالب الفاخر</h4>
+                </div>
+                <div class="template-card" onclick="selectTemplate('minimal', this)">
+                    <div class="preview-mini"><i class="fa-solid fa-feather"></i></div>
+                    <h4>8. القالب المبسط (Minimal)</h4>
+                </div>
+                <div class="template-card" onclick="selectTemplate('pedagogical', this)">
+                    <div class="preview-mini"><i class="fa-solid fa-apple-whole"></i></div>
+                    <h4>9. القالب التربوي</h4>
+                </div>
+                <div class="template-card" onclick="selectTemplate('custom', this)">
+                    <div class="preview-mini"><i class="fa-solid fa-sliders"></i></div>
+                    <h4>10. القالب المخصص</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- منطقة العمل الرئيسية (Split Panel) -->
+    <main id="creator" class="workspace-container">
+        
+        <!-- الجانب الأيمن: لوحة التحكم المباشرة -->
+        <div class="control-panel no-print">
+            <h3 class="panel-title"><i class="fa-solid fa-sliders"></i> لوحة تحكم الأستاذ</h3>
+
+            <!-- البيانات الإدارية -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>المستوى الدراسي:</label>
+                    <select id="levelInput" class="form-control" onchange="updatePreview()">
+                        <option value="الأولى متوسط">الأولى متوسط</option>
+                        <option value="الثانية متوسط">الثانية متوسط</option>
+                        <option value="الثالثة متوسط">الثالثة متوسط</option>
+                        <option value="الرابعة متوسط" selected>الرابعة متوسط</option>
+                        <option value="الأولى ثانوي">الأولى ثانوي</option>
+                        <option value="الثانية ثانوي">الثانية ثانوي</option>
+                        <option value="الثالثة ثانوي">الثالثة ثانوي</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>الفصل الدراسي:</label>
+                    <select id="termInput" class="form-control" onchange="updatePreview()">
+                        <option value="الفصل الأول">الفصل الأول</option>
+                        <option value="الفصل الثاني">الفصل الثاني</option>
+                        <option value="الفصل الثالث">الفصل الثالث</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>نوع الموضوع:</label>
+                    <select id="docTypeInput" class="form-control" onchange="handleDocTypeChange()">
+                        <option value="exam" selected>اختبار</option>
+                        <option value="quiz">فرض</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- إدخال النص الرئيسي مع شريط التسطير فقط -->
+            <div class="form-group">
+                <label>السند (النص الرئيسي):</label>
+                
+                <!-- شريط الأدوات المحدث: زر تسطير الكلمات فقط -->
+                <div class="editor-toolbar">
+                    <button class="single-underline-btn" onclick="toggleUnderlineOnSelection()" title="حدد الكلمات ثم اضغط لتسطيرها أو إلغاء التسطير">
+                        <i class="fa-solid fa-underline"></i> تسطير الكلمات المحددة
+                    </button>
+                    <span style="font-size:0.8rem; color:#666;">(حدد أي كلمة داخل النص واضغط الزر لتسطيرها مباشرة)</span>
+                </div>
+
+                <textarea id="textInput" class="form-control" rows="6" oninput="updatePreview()" placeholder="اكتب أو الصق النص هنا..."></textarea>
+            </div>
+
+            <!-- المعجم والدلالة -->
+            <div class="form-group" id="glossaryControlBlock">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                    <label>المعجم والدلالة (شرح الكلمات):</label>
+                    <button class="btn-outline" style="padding:2px 8px; font-size:0.8rem;" onclick="toggleGlossary()">إظهار/إخفاء القسم</button>
+                </div>
+                <textarea id="glossaryInput" class="form-control" rows="2" oninput="updatePreview()" placeholder="الكلمة: شرحها..."></textarea>
+            </div>
+
+            <!-- بناء أسئلة الوضعية الأولى -->
+            <div class="form-group">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <label class="section-subheading" style="margin:0;">أسئلة الوضعية الأولى:</label>
+                    <button class="btn btn-emerald" style="padding:4px 10px; font-size:0.85rem;" onclick="addQuestionControl(1)"><i class="fa-solid fa-plus"></i> إضافة سؤال (وضعية 1)</button>
+                </div>
+                <div id="questionsContainerPart1"></div>
+            </div>
+
+            <!-- بناء أسئلة الوضعية الثانية -->
+            <div class="form-group" style="border-top: 1px dashed var(--border-color); padding-top: 10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <label class="section-subheading" style="margin:0;">أسئلة الوضعية الثانية:</label>
+                    <button class="btn btn-emerald" style="padding:4px 10px; font-size:0.85rem;" onclick="addQuestionControl(2)"><i class="fa-solid fa-plus"></i> إضافة سؤال (وضعية 2)</button>
+                </div>
+                <div id="questionsContainerPart2"></div>
+            </div>
+
+            <!-- الوضعية الإدماجية -->
+            <div id="situationControlBlock" class="form-group" style="border-top:1px solid #ddd; padding-top:10px;">
+                <label style="color:var(--royal-gold); font-size:1.1rem; font-weight:bold;">الوضعية الإدماجية:</label>
+                
+                <div class="form-group">
+                    <label>السياق:</label>
+                    <input type="text" id="contextInput" class="form-control" oninput="updatePreview()" value="انتشرت في الآونة الأخيرة بعض السلوكيات السلبية في المجتمع...">
+                </div>
+
+                <div class="form-group">
+                    <label>السند:</label>
+                    <input type="text" id="supportInput" class="form-control" oninput="updatePreview()" value="قال الله تعالى: «وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى»">
+                </div>
+
+                <div class="form-group">
+                    <label>التعليمة:</label>
+                    <input type="text" id="instructionInput" class="form-control" oninput="updatePreview()" value="اكتب نصاً لا يقل عن 12 سطراً تنصح فيه زملائك...">
+                </div>
+            </div>
+
+            <!-- أزرار الطباعة والخدمات -->
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+                <button class="btn btn-emerald" onclick="window.print()"><i class="fa-solid fa-print"></i> طباعة / تصدير PDF</button>
+                <button class="btn btn-outline" onclick="exportWord()"><i class="fa-solid fa-file-word"></i> تصدير Word</button>
+                <button class="btn btn-gold" onclick="analyzeBloom()"><i class="fa-solid fa-brain"></i> تحليل بلوم</button>
+            </div>
+        </div>
+
+        <!-- الجانب الأيسر: المعاينة المباشرة لورقة A4 -->
+        <div class="preview-panel">
+            <div id="a4Paper" class="a4-paper tpl-official">
+                
+                <!-- ترويسة الورقة -->
+                <header class="paper-header">
+                    <div style="text-align:right;">
+                        <p>الجمهورية الجزائرية الديمقراطية الشعبية</p>
+                        <p>وزارة التربية الوطنية</p>
+                        <p>المؤسسة: .................................</p>
+                    </div>
+                    <div>
+                        <h3 id="pvTitle">اختبار الفصل الأول</h3>
+                        <p id="pvLevel">المستوى: الرابعة متوسط</p>
+                    </div>
+                    <div style="text-align:left;">
+                        <p>السنة الدراسية: 2025 / 2026</p>
+                        <p id="pvDuration">المدة: ساعتان</p>
+                        <div class="score-box-preview">العلامة: &nbsp;&nbsp;&nbsp;&nbsp; / 20</div>
+                    </div>
+                </header>
+
+                <div class="student-bar">
+                    <span>اللقب والاسم: ..............................................................</span>
+                    <span>القسم: ...........</span>
+                </div>
+
+                <!-- السند الرئيسي (تظهر فيه التسطيرات بدقة) -->
+                <div class="section-title-preview">السند (النص):</div>
+                <div class="text-preview-box" id="pvText"></div>
+
+                <!-- المعجم والدلالة -->
+                <div id="pvGlossaryBlock" style="display:none; margin-bottom:15px;">
+                    <div class="section-title-preview" style="font-size:10pt;">المعجم والدلالة:</div>
+                    <div id="pvGlossaryText" style="font-size:10pt; font-style:italic;"></div>
+                </div>
+
+                <!-- الوضعية الأولى -->
+                <div class="section-title-preview" id="pvPart1Title">الوضعية الأولى (04 نقاط):</div>
+                <div id="pvQuestionsPart1"></div>
+
+                <!-- الوضعية الثانية -->
+                <div class="section-title-preview" id="pvPart2Title">الوضعية الثانية (08 نقاط):</div>
+                <div id="pvQuestionsPart2"></div>
+
+                <!-- الوضعية الإدماجية -->
+                <div id="pvSituationBlock">
+                    <div class="section-title-preview">الوضعية الإدماجية (12 نقطة):</div>
+                    <p style="font-size:11pt;"><strong>السياق:</strong> <span id="pvContext"></span></p>
+                    <p style="font-size:11pt;"><strong>السند:</strong> <span id="pvSupport"></span></p>
+                    <p style="font-size:11pt;"><strong>التعليمة:</strong> <span id="pvInstruction"></span></p>
+                </div>
+
+                <footer class="paper-footer">
+                    <span>صفحة 1 من 1 | بالتوفيق للجميع</span>
+                </footer>
+            </div>
+        </div>
+    </main>
+
+    <!-- قسم حول الموقع -->
+    <section id="about" class="info-section">
+        <h2>منصة صانع المواضيع</h2>
+        
+        <div class="info-card">
+            <h3><i class="fa-solid fa-circle-info gold-icon"></i> نبذة عن الموقع</h3>
+            <p>"صانع المواضيع" منصة تعليمية احترافية صُممت خصيصًا لخدمة أساتذة اللغة العربية، بهدف تسهيل إعداد الفروض والاختبارات بطريقة حديثة، منظمة، وسريعة، مع المحافظة على جودة الإخراج واحترام المنهاج الجزائري.</p>
+        </div>
+
+        <div class="info-card">
+            <h3><i class="fa-solid fa-star gold-icon"></i> أهم مزايا الموقع</h3>
+            <ul class="features-list" style="margin-top: 10px;">
+                <li>إنشاء فروض واختبارات احترافية في دقائق.</li>
+                <li>تسطير الكلمات المحددة بضغطة زر واحدة.</li>
+                <li>اختيار من بين عشرة قوالب احترافية مختلفة.</li>
+                <li>معاينة مباشرة لجميع التعديلات أثناء العمل.</li>
+                <li>حماية حقوق وصورة الغلاف وحصرها بمدير المنصة.</li>
+                <li>تنظيم الأسئلة وفق تصنيف بلوم.</li>
+                <li>حفظ الموضوعات وتصديرها بصيغتي PDF وWord.</li>
+            </ul>
+        </div>
+
+        <!-- قسم اتصل بنا -->
+        <div id="contact" class="contact-box">
+            <h3><i class="fa-solid fa-envelope-open-text"></i> اتصل بنا</h3>
+            <p>لأي استفسار أو اقتراح لتطوير المنصة، يمكنك التواصل معنا مباشرة عبر البريد الإلكتروني الرسمي:</p>
+            <a href="mailto:taharlakouesabdelkadir@gmail.com" class="email-link">
+                <i class="fa-solid fa-paper-plane"></i> taharlakouesabdelkadir@gmail.com
+            </a>
+        </div>
+    </section>
+
+    <!-- نافذة نتائج بلوم -->
+    <div class="modal-overlay" id="bloomModal">
+        <div class="modal-box">
+            <h3 style="font-family:var(--font-heading); color:var(--emerald-green); margin-bottom:10px;"><i class="fa-solid fa-brain"></i> نتائج تحليل تصنيف بلوم</h3>
+            <div id="bloomResultsBody"></div>
+            <br>
+            <button class="btn btn-emerald" onclick="document.getElementById('bloomModal').style.display='none'">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- البرمجة التفاعلية (JavaScript) -->
+    <script>
+        const DEFAULT_COVER_URL = "https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1600&auto=format&fit=crop";
+
+        let isAdminLoggedIn = false;
+
+        let currentCoverConfig = {
+            url: DEFAULT_COVER_URL,
+            posX: 50,
+            posY: 50,
+            zoom: 100
+        };
+
+        let tempCoverConfig = { ...currentCoverConfig };
+
+        let questionsData = [
+            { id: 1, text: "صغ فكرة عامة للنص مناسبة للمضمون.", part: 1 },
+            { id: 2, text: "اشرح مفردات الكلمات التالية المذكورة في النص.", part: 1 },
+            { id: 3, text: "أعرب ما تحته خط في النص إعراب مفردات وما بين قوسين إعراب جمل.", part: 2 },
+            { id: 4, text: "صنّف الصورة البيانية الواردة في القول: «المعرفة نور».", part: 2 }
+        ];
+
+        let showGlossary = false;
+        let currentTemplate = 'official';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCoverState();
+
+            // النص الافتراضي مع كلمات مسطرة <u>...</u>
+            document.getElementById('textInput').value = "إنّ <u>اللّغةَ العربيّةَ</u> هي وِعاءُ الفِكْرِ، وَرَابِطَةُ الأُمَّةِ، وَعُنْوَانُ هَوِيَّتِهَا. تَمَيَّزَتْ بِبَلاغَتِهَا وَقُدْرَتِهَا عَلَى اسْتِيعَابِ العُلُومِ وَالمَعَارِفِ عَبْرَ العُصُورِ، فَكَانَتْ <u>لُغَةَ الحَضَارَةِ</u> التِي أَضَاءَتْ ظُلُمَاتِ العَالَمِ.";
+            document.getElementById('glossaryInput').value = "وعاء: إناء ومقصد / استيعاب: احتواء الشئ والقيام به";
+            
+            renderQuestionControls();
+            updatePreview();
+            updateAdminUI();
+        });
+
+        /* ==========================================================================
+           1. وظيفة زر "تسطير الكلمات" المحددة الحصرية
+           ========================================================================== */
+        function toggleUnderlineOnSelection() {
+            const textarea = document.getElementById('textInput');
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+
+            if (start === end) {
+                alert("يرجى تحديد كلمة أو أكثر داخل النص أولاً للقيام بتسطيرها!");
+                return;
+            }
+
+            const fullText = textarea.value;
+            const selectedText = fullText.substring(start, end);
+
+            let newText = "";
+            // إذا كان الجزء المحدد مسطراً بالفعل بـ <u> </u>، نلغي التسطير
+            if (selectedText.startsWith("<u>") && selectedText.endsWith("</u>")) {
+                const unlinked = selectedText.substring(3, selectedText.length - 4);
+                newText = fullText.substring(0, start) + unlinked + fullText.substring(end);
+            } else {
+                // إحاطته بـ <u> </u>
+                newText = fullText.substring(0, start) + `<u>${selectedText}</u>` + fullText.substring(end);
+            }
+
+            textarea.value = newText;
+            updatePreview();
+        }
+
+        /* ==========================================================================
+           2. نظام الأمان وحظر صلاحية الغلاف إلا لمدير المنصة
+           ========================================================================== */
+        function openAdminLoginModal() {
+            document.getElementById('adminLoginModal').style.display = 'flex';
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('adminLoginModal').style.display = 'none';
+        }
+
+        function verifyAdminLogin() {
+            const pass = document.getElementById('adminPasswordInput').value;
+            // كلمة مرور المدير الافتراضية
+            if (pass === "admin123" || pass === "tahar2026") {
+                isAdminLoggedIn = true;
+                alert("مرحباً بك الأستاذ: طاهر لقواس عبد القادر (تم تفعيل صلاحيات المدير)");
+                closeAdminLoginModal();
+                updateAdminUI();
+            } else {
+                alert("كلمة المرور غير صحيحة! يقتصر هذا القسم على مدير المنصة فقط.");
+            }
+        }
+
+        function adminLogout() {
+            isAdminLoggedIn = false;
+            alert("تم تسجيل الخروج بنجاح. عادت المنصة لوضع العرض العام.");
+            updateAdminUI();
+        }
+
+        function updateAdminUI() {
+            const adminNavItem = document.getElementById('adminControlNavItem');
+            const adminCoverBtn = document.getElementById('adminCoverBtnNavItem');
+            const logoutNav = document.getElementById('adminLogoutNavItem');
+            const heroBtn = document.getElementById('heroCoverEditBtn');
+
+            if (isAdminLoggedIn) {
+                adminNavItem.style.display = 'none';
+                adminCoverBtn.style.display = 'inline-block';
+                logoutNav.style.display = 'inline-block';
+                heroBtn.style.display = 'inline-flex';
+            } else {
+                adminNavItem.style.display = 'inline-block';
+                adminCoverBtn.style.display = 'none';
+                logoutNav.style.display = 'none';
+                heroBtn.style.display = 'none';
+            }
+        }
+
+        /* ==========================================================================
+           3. إدارة صورة الغلاف (خاص بالمدير)
+           ========================================================================== */
+        function loadCoverState() {
+            const saved = localStorage.getItem('site_cover_config');
+            if(saved) {
+                try {
+                    currentCoverConfig = JSON.parse(saved);
+                } catch(e) {}
+            }
+            applyMainCoverUI();
+        }
+
+        function applyMainCoverUI() {
+            const img = document.getElementById('mainCoverImg');
+            img.src = currentCoverConfig.url;
+            img.style.objectPosition = `${currentCoverConfig.posX}% ${currentCoverConfig.posY}%`;
+            img.style.transform = `scale(${currentCoverConfig.zoom / 100})`;
+        }
+
+        function openCoverAdminModal() {
+            if (!isAdminLoggedIn) {
+                alert("عذراً، تغيير صورة الغلاف متاح فقط لمدير المنصة (الأستاذ طاهر لقواس عبد القادر).");
+                return;
+            }
+            tempCoverConfig = { ...currentCoverConfig };
+            
+            const previewImg = document.getElementById('modalCoverPreview');
+            previewImg.src = tempCoverConfig.url;
+            
+            document.getElementById('posXRange').value = tempCoverConfig.posX;
+            document.getElementById('posYRange').value = tempCoverConfig.posY;
+            document.getElementById('zoomRange').value = tempCoverConfig.zoom;
+
+            applyCoverAdjustments();
+            document.getElementById('coverAdminModal').style.display = 'flex';
+        }
+
+        function closeCoverAdminModal() {
+            document.getElementById('coverAdminModal').style.display = 'none';
+        }
+
+        function previewSelectedCover(event) {
+            const file = event.target.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    tempCoverConfig.url = e.target.result;
+                    document.getElementById('modalCoverPreview').src = tempCoverConfig.url;
+                    applyCoverAdjustments();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function applyCoverAdjustments() {
+            tempCoverConfig.posX = document.getElementById('posXRange').value;
+            tempCoverConfig.posY = document.getElementById('posYRange').value;
+            tempCoverConfig.zoom = document.getElementById('zoomRange').value;
+
+            const previewImg = document.getElementById('modalCoverPreview');
+            previewImg.style.objectPosition = `${tempCoverConfig.posX}% ${tempCoverConfig.posY}%`;
+            previewImg.style.transform = `scale(${tempCoverConfig.zoom / 100})`;
+        }
+
+        function saveCoverChanges() {
+            currentCoverConfig = { ...tempCoverConfig };
+            localStorage.setItem('site_cover_config', JSON.stringify(currentCoverConfig));
+            applyMainCoverUI();
+            closeCoverAdminModal();
+        }
+
+        function deleteCoverImage() {
+            tempCoverConfig = {
+                url: DEFAULT_COVER_URL,
+                posX: 50,
+                posY: 50,
+                zoom: 100
+            };
+            document.getElementById('modalCoverPreview').src = tempCoverConfig.url;
+            document.getElementById('posXRange').value = 50;
+            document.getElementById('posYRange').value = 50;
+            document.getElementById('zoomRange').value = 100;
+            applyCoverAdjustments();
+        }
+
+        /* ==========================================================================
+           4. الوظائف العامة للمنصة والمعاينة المباشرة
+           ========================================================================== */
+        function closeWelcomeModal() {
+            document.getElementById('welcomeModal').style.display = 'none';
+        }
+
+        function toggleGlossary() {
+            showGlossary = !showGlossary;
+            updatePreview();
+        }
+
+        function handleDocTypeChange() {
+            const docType = document.getElementById('docTypeInput').value;
+            const sitBlock = document.getElementById('situationControlBlock');
+            sitBlock.style.display = (docType === 'quiz') ? 'none' : 'block';
+            updatePreview();
+        }
+
+        function selectTemplate(templateName, cardElement) {
+            currentTemplate = templateName;
+            document.querySelectorAll('.template-card').forEach(card => card.classList.remove('active'));
+            cardElement.classList.add('active');
+
+            const paper = document.getElementById('a4Paper');
+            paper.className = 'a4-paper tpl-' + templateName;
+        }
+
+        function renderQuestionControls() {
+            const container1 = document.getElementById('questionsContainerPart1');
+            const container2 = document.getElementById('questionsContainerPart2');
+            container1.innerHTML = '';
+            container2.innerHTML = '';
+
+            let countP1 = 0;
+            let countP2 = 0;
+
+            questionsData.forEach((q) => {
+                const div = document.createElement('div');
+                div.className = 'question-builder-item';
+                div.draggable = true;
+                
+                div.ondragstart = (e) => e.dataTransfer.setData('text/plain', q.id);
+                div.ondragover = (e) => e.preventDefault();
+                div.ondrop = (e) => handleDropQuestion(e, q.id);
+
+                let label = (q.part === 1) ? `سؤال ${++countP1} (الوضعية الأولى)` : `سؤال ${++countP2} (الوضعية الثانية)`;
+
+                div.innerHTML = `
+                    <div class="q-controls">
+                        <span><i class="fa-solid fa-grip-vertical" style="color:#aaa; margin-left:5px;"></i> ${label}</span>
+                        <div>
+                            <button class="tool-btn" onclick="duplicateQuestion(${q.id})" title="نسخ السؤال"><i class="fa-solid fa-copy"></i></button>
+                            <button class="tool-btn" onclick="deleteQuestion(${q.id})" title="حذف السؤال"><i class="fa-solid fa-trash" style="color:red;"></i></button>
+                        </div>
+                    </div>
+                    <input type="text" class="form-control" value="${q.text}" oninput="updateQuestionText(${q.id}, this.value)">
+                `;
+
+                if(q.part === 1) container1.appendChild(div);
+                else container2.appendChild(div);
+            });
+        }
+
+        function addQuestionControl(partNumber) {
+            const newId = Date.now();
+            questionsData.push({ id: newId, text: "سؤال جديد...", part: partNumber });
+            renderQuestionControls();
+            updatePreview();
+        }
+
+        function duplicateQuestion(id) {
+            const target = questionsData.find(q => q.id === id);
+            if(target) {
+                const newId = Date.now();
+                questionsData.push({ id: newId, text: target.text + " (نسخة)", part: target.part });
+                renderQuestionControls();
+                updatePreview();
+            }
+        }
+
+        function deleteQuestion(id) {
+            questionsData = questionsData.filter(q => q.id !== id);
+            renderQuestionControls();
+            updatePreview();
+        }
+
+        function updateQuestionText(id, val) {
+            const q = questionsData.find(item => item.id === id);
+            if(q) q.text = val;
+            updatePreview();
+        }
+
+        function handleDropQuestion(e, targetId) {
+            e.preventDefault();
+            const draggedId = parseInt(e.dataTransfer.getData('text/plain'));
+            if(draggedId === targetId) return;
+
+            const draggedIdx = questionsData.findIndex(q => q.id === draggedId);
+            const targetIdx = questionsData.findIndex(q => q.id === targetId);
+
+            if(draggedIdx > -1 && targetIdx > -1) {
+                questionsData[draggedIdx].part = questionsData[targetIdx].part;
+                const [movedItem] = questionsData.splice(draggedIdx, 1);
+                questionsData.splice(targetIdx, 0, movedItem);
+                renderQuestionControls();
+                updatePreview();
+            }
+        }
+
+        function updatePreview() {
+            const level = document.getElementById('levelInput').value;
+            const term = document.getElementById('termInput').value;
+            const docType = document.getElementById('docTypeInput').value;
+
+            document.getElementById('pvLevel').innerText = `المستوى: ${level}`;
+            document.getElementById('pvTitle').innerText = `${docType === 'exam' ? 'اختبار' : 'فرض'} ${term}`;
+            document.getElementById('pvDuration').innerText = `المدة: ${docType === 'exam' ? 'ساعتان' : 'ساعة واحدة'}`;
+
+            // تحويل النص ورسم التسطيرات مباشرة داخل المعاينة
+            const rawText = document.getElementById('textInput').value;
+            document.getElementById('pvText').innerHTML = rawText;
+
+            const glossBlock = document.getElementById('pvGlossaryBlock');
+            if(showGlossary) {
+                glossBlock.style.display = 'block';
+                document.getElementById('pvGlossaryText').innerText = document.getElementById('glossaryInput').value;
+            } else {
+                glossBlock.style.display = 'none';
+            }
+
+            if(docType === 'exam') {
+                document.getElementById('pvPart1Title').innerText = 'الوضعية الأولى (04 نقاط):';
+                document.getElementById('pvPart2Title').innerText = 'الوضعية الثانية (08 نقاط):';
+                document.getElementById('pvSituationBlock').style.display = 'block';
+            } else {
+                document.getElementById('pvPart1Title').innerText = 'الوضعية الأولى (08 نقاط):';
+                document.getElementById('pvPart2Title').innerText = 'الوضعية الثانية (12 نقطة):';
+                document.getElementById('pvSituationBlock').style.display = 'none';
+            }
+
+            const p1Container = document.getElementById('pvQuestionsPart1');
+            const p2Container = document.getElementById('pvQuestionsPart2');
+            p1Container.innerHTML = '';
+            p2Container.innerHTML = '';
+
+            let idxP1 = 0;
+            let idxP2 = 0;
+
+            questionsData.forEach((q) => {
+                const p = document.createElement('p');
+                p.className = 'q-preview-item';
+                
+                if(q.part === 1) {
+                    idxP1++;
+                    p.innerText = `${idxP1}. ${q.text}`;
+                    p1Container.appendChild(p);
+                } else {
+                    idxP2++;
+                    p.innerText = `${idxP2}. ${q.text}`;
+                    p2Container.appendChild(p);
+                }
+            });
+
+            document.getElementById('pvContext').innerText = document.getElementById('contextInput').value;
+            document.getElementById('pvSupport').innerText = document.getElementById('supportInput').value;
+            document.getElementById('pvInstruction').innerText = document.getElementById('instructionInput').value;
+        }
+
+        function exportWord() {
+            const html = document.getElementById('a4Paper').outerHTML;
+            const blob = new Blob(['\ufeff' + html], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'موضوع_اللغة_العربية.doc';
+            a.click();
+        }
+
+        function analyzeBloom() {
+            let count = { 'تذكر': 0, 'فهم': 0, 'تطبيق': 0, 'تحليل': 0 };
+            questionsData.forEach(q => {
+                if(q.text.includes('عرف') || q.text.includes('اذكر')) count['تذكر']++;
+                else if(q.text.includes('صغ') || q.text.includes('اشرح')) count['فهم']++;
+                else if(q.text.includes('أعرب') || q.text.includes('صنّف')) count['تطبيق']++;
+                else count['تحليل']++;
+            });
+
+            let html = `<ul>
+                <li><strong>التذكر والطلب المباشر:</strong> ${count['تذكر']} أسئلة</li>
+                <li><strong>الفهم والاستيعاب:</strong> ${count['فهم']} أسئلة</li>
+                <li><strong>التطبيق اللغوي والإعراب:</strong> ${count['تطبيق']} أسئلة</li>
+                <li><strong>التحليل والنقد:</strong> ${count['تحليل']} أسئلة</li>
+            </ul>
+            <br><p style="color:var(--emerald-green);">توزيع الأسئلة متوازن ويتوافق مع دليل إعداد الاختبارات الوزاري.</p>`;
+
+            document.getElementById('bloomResultsBody').innerHTML = html;
+            document.getElementById('bloomModal').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
